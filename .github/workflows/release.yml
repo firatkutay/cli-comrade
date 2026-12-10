@@ -51,7 +51,7 @@ jobs:
           # disabled, and to resolve {{.Tag}}/{{.PreviousTag}}).
           fetch-depth: 0
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
 
@@ -70,7 +70,7 @@ jobs:
       # GHSA-w6c6-c85g-mmv6 relative to earlier 2.6.x releases, so it is
       # both the aging-eligible and the more conservative choice — adopt
       # v2.6.4 later once it has cleared the 15-day floor.
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: "v2.6.3"
 
@@ -110,7 +110,7 @@ jobs:
       # pattern the action's own README documents under "Publishing SBOMs
       # with releases" for exactly this "SBOM produced outside/before the
       # release step" case.
-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .
           format: cyclonedx-json
@@ -215,7 +215,7 @@ jobs:
       # workspace, so it carries none of the git-cleanliness risk the
       # comment above the generate step warns about.
       - name: Attach source SBOM to the GitHub Release
-        uses: anchore/sbom-action/publish-sbom@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action/publish-sbom@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           sbom-artifact-match: "^sbom-source\\.cdx\\.json$"
 
@@ -242,7 +242,7 @@ jobs:
       # Actions behavior: a step is skipped if any earlier step in the
       # job failed) -- if goreleaser's release didn't go out, the npm
       # packages must not go out either.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # npm Trusted Publishing (OIDC) requires npm CLI >=11.5.1
           # (docs.npmjs.com/trusted-publishers/, verified 2026-07-26).
